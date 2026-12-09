@@ -20,8 +20,8 @@ After applying all file operations, the following **post-processing steps** shou
   * Symlinks should be created
     * If there is an existing file where the symlink was, it should be deleted
     and the symlink should be created in its place
-  * Files or symlinks listed in `new` but not in `old` should be deleted
-  * Directories listed in `new` but not in `old` and that are now empty
+  * Files or symlinks listed in `old` but not in `new` should be deleted
+  * Directories listed in `old` but not in `new` and that are now empty
   should be deleted
 
 ## Applying operations
@@ -31,9 +31,13 @@ DATA operations contain verbatim data to be written to the file at the current o
 
 As for BLOCK_RANGE operations, they specify:
 
-  * which file to read from (op.fileIndex)
+  * which file of the `old` container to read from (op.fileIndex)
   * at which offset (BlockSize * op.blockIndex)
-  * and for how many bytes (BlockSize * op.blockSpan)
+  * and how many blocks to copy (op.blockSpan). This is usually
+  BlockSize * op.blockSpan bytes, but less when the range ends on the
+  shorter last block of the file. See the
+  [patch format](../file-formats/patches.md#rsync-series) for the exact
+  formula.
 
 It is suggested that implementations optimize resource usage by maintaining a pool
 of open file readers, instead of closing and opening files for each BLOCK_RANGE

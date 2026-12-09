@@ -66,7 +66,7 @@ as well as a lower maintenance cost for the backend.
 Similarly, a "smart server" approach to software updates could enable faster
 delivery to the end-user. With a smart server, a user N versions behind the latest
 one could receive a single, custom-made patch, rather than having to download N
-separate patches and apply them.
+separate patches and apply them.[^3]
 
 On the other hand, maintaining a fleet of smart servers, properly balancing the
 load between them, making informed choices about the maximum duration of sessions
@@ -108,6 +108,6 @@ was made, one of the fastest formats to deserialize/serialize to.
 
 [^2]: bsdiff is quite memory-hungry. It requires max(17*n,9*n+m)+O(1) bytes of memory, where n is the size of the old file and m is the size of the new file. bspatch requires n+m+O(1) bytes. [(source)](http://www.daemonology.net/bsdiff/)
 
-[^3]: The author would like to insist on the fact that *nothing* in the wharf specification precludes a solution where multiple-version-hops patches are made available. A backend could definitely combine smaller patches together into larger patches, getting rid of obsolete data along the way. See [backend notes](./appendix/backend-notes.md) for a more in-depth write-up on the matter.
+[^3]: The author would like to insist on the fact that *nothing* in the wharf specification precludes a solution where multiple-version-hops patches are made available. A backend could definitely combine smaller patches together into larger patches, getting rid of obsolete data along the way.
 
 [^4]: Dropbox being a notable exception, of course, but it still isn't in their interest for their userbase to fully understand, implement, and deploy their file synchronization system. Whereas this spec comes from a company that would still be sustainable even if every one of its users rolled their own wharf implementation, and can afford to offer the rest of them a high-quality implementation-as-a-service of it.

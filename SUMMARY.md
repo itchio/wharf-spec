@@ -14,7 +14,6 @@
   * [Wounds files (.pww)](file-formats/wounds.md)
   * [Path safety](file-formats/path-safety.md)
 * [Appendix](appendix/README.md)
-  * [Backend notes](appendix/backend-notes.md)
   * [Compression](appendix/compression.md)
   * [Hashes](appendix/hashes.md)
   * [Block size](appendix/block-size.md)

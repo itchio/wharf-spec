@@ -10,4 +10,4 @@ In particular:
   * The larger the block size, the smaller signatures gets
   * The larger the block size, the bigger diffs get (small changes incur a full-block penalty)
 
-[^1] ~500MB Unity 5 exports
+[^1]: ~500MB Unity 5 exports
